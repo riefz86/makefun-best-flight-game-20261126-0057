@@ -1,3 +1,26 @@
+// Sky Courier — Archipelago Run.
+//
+// This entry is a small 3D flight game: the player flies a courier plane
+// between islands, threading rings and landing parcels on time. The game
+// itself lives in game/ as plain static files, and this file is only the
+// handoff script that packages it for the judge.
+//
+// What this script does, in order:
+//   1. Finds the folder next to this file and the output folder from
+//      MAKEFUN_OUTPUT_DIR (or /output when that variable is unset).
+//   2. Copies the whole game/ folder into the output folder.
+//   3. Copies screenshots/ (the cover art, first by name) alongside it.
+//   4. Writes dossier.json, the summary the judge reads, using the
+//      vendored make.fun helper.
+//
+// The limits passed to the dossier builder mirror the scorer's own caps:
+// at most 4 screenshots of 256 KiB each, at most 993 game files totalling
+// 48 MiB, game paths under 1000 bytes, and a 160 KiB text budget. They are
+// guard rails so a too-big entry is refused here instead of at scoring time.
+//
+// Run it locally with:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
